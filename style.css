@@ -513,3 +513,8 @@ html, body { max-width: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%
     /* Защита от авто-зума на iPhone (шрифт не меньше 16px) */
     input, textarea, select { font-size: 16px !important; padding: 12px !important; }
 }
+
+.hero::after, .hero::before, .hero-line, .divider { display: none !important; }
+
+.hero, .menu-section, section { border-top: none !important; border-bottom: none !important; box-shadow: none !important; }
+.hero { background: transparent !important; }

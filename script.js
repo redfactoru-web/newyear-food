@@ -76,7 +76,7 @@ function updateCartUI() {
     const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
     const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
     cartCount.textContent = totalCount;
-    cartTotalEl.textContent = `${totalPrice} ₽`;
+    cartTotalEl.textContent = totalPrice + " ₽";
     if (cart.length === 0) {
         cartItemsContainer.innerHTML = `<p style="color: #cbd5e1; text-align: center; margin-top: 40px;">Корзина пока пуста. Добавьте блюда из меню!</p>`;
         return;
@@ -85,13 +85,7 @@ function updateCartUI() {
     cart.forEach(item => {
         const el = document.createElement("div");
         el.className = "cart-item";
-        el.innerHTML = `
-            <div class="cart-item-info">
-                <h4>${item.name} (${item.weight})</h4>
-                <span>${item.price * item.qty} ₽ (${item.weight} × ${item.qty})</span>
-            </div>
-            <div class="qty-controls"><button class="qty-btn" data-k="' + item.cartKey + '" data-d="-1" onclick="changeQty(this.dataset.k, Number(this.dataset.d))">−</button><span>' + item.qty + '</span><button class="qty-btn" data-k="' + item.cartKey + '" data-d="1" onclick="changeQty(this.dataset.k, Number(this.dataset.d))">+</button></div>
-        `;
+        el.innerHTML = `<div class="cart-item-info"><h4>${item.name} (${item.weight})</h4><span>${item.price * item.qty} ₽ (${item.price} ₽ × ${item.qty})</span></div><div class="qty-controls"><button class="qty-btn" onclick="changeQty(${item.id}, '${item.weight}', -1)">−</button><span>${item.qty}</span><button class="qty-btn" onclick="changeQty(${item.id}, '${item.weight}', 1)">+</button></div>`;
         cartItemsContainer.appendChild(el);
     });
 }
@@ -108,11 +102,9 @@ document.getElementById("orderForm").addEventListener("submit", (e) => {
     const date = document.getElementById("deliveryDate").value;
     const address = document.getElementById("clientAddress").value.trim();
     const comment = document.getElementById("clientComment").value.trim();
-
     let orderText = `🐐 НОВЫЙ ЗАКАЗ НА 2027 ГОД!\n\n👤 Имя: ${name}\n📞 Телефон: ${phone}\n📅 Дата: ${date}\n📍 Адрес: ${address}\n`;
     if (comment) orderText += `💬 Комментарий: ${comment}\n`;
     orderText += `\n🛒 Состав заказа:\n`;
-
     let total = 0;
     cart.forEach((item, i) => {
         const sum = item.price * item.qty;
@@ -120,8 +112,8 @@ document.getElementById("orderForm").addEventListener("submit", (e) => {
         orderText += `${i + 1}. ${item.name} (${item.weight}) × ${item.qty} = ${sum} ₽\n`;
     });
     orderText += `\n💰 ИТОГО: ${total} ₽`;
-
-    window.open(`https://t.me/{YOUR_TELEGRAM_USERNAME}?text=${encodeURIComponent(orderText)}`, "_blank");
+    const sl = String.fromCharCode(47);
+    window.location.href = "https:" + sl + sl + "t.me" + sl + YOUR_TELEGRAM_USERNAME + "?text=" + encodeURIComponent(orderText);
 });
 
 const canvas = document.getElementById("snowCanvas");
