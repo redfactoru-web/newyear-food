@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ВкусПраздника РНД — Новогодний стол 2027 | Доставка по Ростову</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Живой падающий снег -->
+    <canvas id="snowCanvas"></canvas>
+
+    <!-- Шапка -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo">🐐 <span>ВкусПраздника</span> 2027</div>
+            <nav class="nav">
+                <a href="#menu">Меню</a>
+                <a href="#corporate">Корпоративам</a>
+                <a href="#delivery">Доставка</a>
+            </nav>
+            <button class="cart-btn" id="openCartBtn">
+                🛒 Корзина <span class="badge" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Главный экран с твоей Красной Козой на фоне -->
+    <section class="hero">
+<!-- Общий тёмный фон на весь экран -->
+<div style="position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 75% 50%, #2a120a 0%, #0d1210 60%, #070a09 100%); pointer-events: none;">
+  
+  <!-- Сама коза на своём месте справа с плавным растворением краёв -->
+   <!-- Сама коза на своём месте справа с плавным растворением краёв -->
+  <img src="goat.jpg" alt="Красная Огненная Коза 2027" style="
+    position: absolute;
+    right: -3%;
+    top: 9%;
+    height: 82vh;
+    width: auto;
+    max-width: 50vw;
+    object-fit: cover;
+    -webkit-mask-image: radial-gradient(ellipse 65% 70% at 58% 50%, black 42%, transparent 92%);
+    mask-image: radial-gradient(ellipse 65% 70% at 58% 50%, black 42%, transparent 92%);
+  ">
+
+</div>
+
+        <div class="container hero-content">
+            <div class="hero-tag">🔥 Встречаем 2027 год Красной Козы без суеты у плиты</div>
+            <h1>Домашние салаты и блюда <span>к вашему новогоднему столу</span></h1>
+            <p>Приготовим любимую классику из свежайших продуктов в день доставки и привезём точно ко времени домой или в офис на корпоратив в Ростове-на-Дону.</p>
+            <div class="hero-actions">
+                <a href="#menu" class="btn btn-primary">Выбрать салаты</a>
+                <a href="#corporate" class="btn btn-outline">Сеты для офиса</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Меню -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <h2 class="section-title">Новогоднее меню 2027</h2>
+            <p class="section-subtitle">Фасовка от 1 кг в герметичные контейнеры — удобно сразу ставить на стол</p>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Все блюда</button>
+                <button class="filter-btn" data-filter="salads">Салаты (за 1 кг)</button>
+                <button class="filter-btn" data-filter="hot">Закуски и горячее</button>
+                <button class="filter-btn" data-filter="sets">Корпоративные сеты</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid"></div>
+        </div>
+    </section>
+
+    <!-- Баннер корпоратива -->
+    <div class="container" id="corporate">
+        <div class="corp-banner">
+            <div>
+                <h2>Корпоратив в офисе под ключ 🥂</h2>
+                <p>Соберём сет из салатов, рулетиков и горячего на любую компанию. Привезём точно к началу праздника с приборами и салфетками.</p>
+            </div>
+            <button class="btn btn-primary" onclick="scrollToMenuSets()">Посмотреть сеты</button>
+        </div>
+    </div>
+
+    <!-- Подвал -->
+    <footer class="footer" id="delivery">
+        <div class="container footer-inner">
+            <div>
+                <div class="logo">🐐 <span>ВкусПраздника</span> РНД</div>
+                <p>Доставка по всему Ростову-на-Дону: Центр, ЗЖМ, СЖМ, Сельмаш, Аксай.</p>
+            </div>
+            <div>
+                <p>Приём предзаказов ежедневно с 09:00 до 22:00</p>
+                <a href="tel:+79185063618" class="phone-link">+7 (918) 506-36-18</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Выезжающая корзина -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-drawer">
+            <div class="cart-header">
+                <h3>Ваш заказ</h3>
+                <button class="close-cart" id="closeCartBtn">✕</button>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-footer">
+                <div class="cart-total"><span>Итого:</span><strong id="cartTotal">0 ₽</strong></div>
+                <form id="orderForm" class="order-form">
+                    <input type="text" id="clientName" placeholder="Ваше имя" required>
+                    <input type="tel" id="clientPhone" placeholder="Ваш телефон (+7...)" required>
+                    <select id="deliveryDate" required>
+                        <option value="" disabled selected>Выберите дату доставки</option>
+                        <option value="25-28 декабря (Корпоратив)">25–28 декабря (Корпоратив)</option>
+                        <option value="29 декабря">29 декабря</option>
+                        <option value="30 декабря">30 декабря</option>
+                        <option value="31 декабря (до 15:00)">31 декабря (до 15:00)</option>
+                        <option value="31 декабря (15:00 - 20:00)">31 декабря (15:00 – 20:00)</option>
+                    </select>
+                    <input type="text" id="clientAddress" placeholder="Адрес доставки в Ростове" required>
+                    <textarea id="clientComment" rows="2" placeholder="Пожелания (время, без лука и т.д.)"></textarea>
+                    <button type="submit" class="btn btn-primary btn-block">Оформить заказ в Telegram</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
